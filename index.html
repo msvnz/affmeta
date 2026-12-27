@@ -1586,16 +1586,17 @@
             });
 
             // --- 1. RENDER TOP TAGLINK (BERDASARKAN KOMISI) ---
-            let sortedTag = Object.values(taglinkStats).sort((a, b) => b.komisi - a.komisi).slice(0, 30);
+            let sortedTag = Object.values(taglinkStats).sort((a, b) => b.komisi - a.komisi);
             
             if(sortedTag.length === 0 || sortedTag[0].komisi === 0) {
                 tagContainer.innerHTML = '<div class="text-muted text-center py-4 fst-italic" style="font-size:11px;">Belum ada data komisi pada rentang ini.</div>';
             } else {
                 let maxTagKomisi = sortedTag[0].komisi;
+                let rows = '';
                 sortedTag.forEach((item, index) => {
                     if (item.komisi <= 0) return; 
                     let pct = maxTagKomisi > 0 ? (item.komisi / maxTagKomisi) * 100 : 0;
-                    tagContainer.innerHTML += `
+                    rows += `
                     <div class="compact-list-item">
                         <div class="d-flex justify-content-between align-items-center mb-0">
                             <span class="compact-list-title">${index + 1}. ${escapeHTML(item.displayTag)}</span>
@@ -1605,19 +1606,21 @@
                         <div class="compact-progress"><div class="progress-bar bg-warning h-100" style="width: ${pct}%; border-radius:6px;"></div></div>
                     </div>`;
                 });
+                tagContainer.innerHTML = rows;
             }
 
             // --- 2. RENDER TOP KLIK SHOPEE (BERDASARKAN KLIK TAGLINK) ---
-            let sortedClicks = Object.values(taglinkStats).sort((a, b) => b.klikShopee - a.klikShopee).slice(0, 30);
+            let sortedClicks = Object.values(taglinkStats).sort((a, b) => b.klikShopee - a.klikShopee);
             
             if(sortedClicks.length === 0 || sortedClicks[0].klikShopee === 0) {
                 clickContainer.innerHTML = '<div class="text-muted text-center py-4 fst-italic" style="font-size:11px;">Belum ada data klik pada rentang ini.</div>';
             } else {
                 let maxTagClicks = sortedClicks[0].klikShopee;
+                let rows = '';
                 sortedClicks.forEach((item, index) => {
                     if (item.klikShopee <= 0) return; 
                     let pct = maxTagClicks > 0 ? (item.klikShopee / maxTagClicks) * 100 : 0;
-                    clickContainer.innerHTML += `
+                    rows += `
                     <div class="compact-list-item">
                         <div class="d-flex justify-content-between align-items-center mb-0">
                             <span class="compact-list-title">${index + 1}. ${escapeHTML(item.displayTag)}</span>
@@ -1626,6 +1629,7 @@
                         <div class="compact-progress"><div class="progress-bar bg-info h-100" style="width: ${pct}%; border-radius:6px;"></div></div>
                     </div>`;
                 });
+                clickContainer.innerHTML = rows;
             }
         }
 
