@@ -1586,7 +1586,7 @@
             });
 
             // --- 1. RENDER TOP TAGLINK (BERDASARKAN KOMISI) ---
-            let sortedTag = Object.values(taglinkStats).sort((a, b) => b.komisi - a.komisi).slice(0, 10);
+            let sortedTag = Object.values(taglinkStats).sort((a, b) => b.komisi - a.komisi).slice(0, 20);
             
             if(sortedTag.length === 0 || sortedTag[0].komisi === 0) {
                 tagContainer.innerHTML = '<div class="text-muted text-center py-4 fst-italic" style="font-size:11px;">Belum ada data komisi pada rentang ini.</div>';
@@ -1608,7 +1608,7 @@
             }
 
             // --- 2. RENDER TOP KLIK SHOPEE (BERDASARKAN KLIK TAGLINK) ---
-            let sortedClicks = Object.values(taglinkStats).sort((a, b) => b.klikShopee - a.klikShopee).slice(0, 10);
+            let sortedClicks = Object.values(taglinkStats).sort((a, b) => b.klikShopee - a.klikShopee).slice(0, 20);
             
             if(sortedClicks.length === 0 || sortedClicks[0].klikShopee === 0) {
                 clickContainer.innerHTML = '<div class="text-muted text-center py-4 fst-italic" style="font-size:11px;">Belum ada data klik pada rentang ini.</div>';
